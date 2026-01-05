@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Mapping the CSS variables to Tailwind utility names */
+  --color-primary: var(--gamma-blue);
+  --color-secondary: var(--gamma-dark-blue);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-accent: var(--gamma-aqua);
+  --color-dust: var(--gamma-dust);
+  --color-dark: var(--gamma-dark);
+  
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+:root {
+  --gamma-blue: #485bff;
+  --gamma-dark: #15182f;
+  --gamma-dark-blue: #2e29a6;
+  --gamma-light: #f0f3ff;
+  --gamma-dust: #96e9c6;
+  --gamma-aqua: #15f5ba;
+
+  /* Semantic tokens */
+  --color-primary: var(--gamma-blue);
+  --color-secondary: var(--gamma-dark-blue);
+  --color-background: var(--gamma-light);
+  --color-foreground: var(--gamma-dark);
+  --color-accent: var(--gamma-aqua);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #15182f;
+    --color-foreground: #f0f3ff;
+  }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 6s ease infinite;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+/* Optional: Pause on hover if you want users to see a specific partner */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
